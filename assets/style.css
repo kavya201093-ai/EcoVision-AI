@@ -1,0 +1,95 @@
+
+/* ECOVISION AI - PROFESSIONAL DASHBOARD */
+
+.stApp {
+    background: #080d12;
+    color: #edf7f5;
+    font-family: Arial, sans-serif;
+}
+
+/* Main content */
+
+.block-container {
+    max-width: 1450px;
+    padding: 2rem 2.5rem 3rem;
+}
+
+/* Sidebar */
+
+[data-testid="stSidebar"] {
+    background: #0b141a;
+    border-right: 1px solid #24363d;
+}
+
+[data-testid="stSidebar"] > div {
+    padding-top: 2rem;
+}
+
+/* Headings */
+
+h1, h2, h3 {
+    color: #f0faf8 !important;
+    font-weight: 700 !important;
+}
+
+/* Metric cards */
+
+[data-testid="stMetric"] {
+    background: linear-gradient(145deg, #172a30, #101b22);
+    border: 1px solid #29434a;
+    border-radius: 16px;
+    padding: 22px;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #a6bbbf !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: #00d6a0 !important;
+    font-weight: 800 !important;
+}
+
+/* Buttons */
+
+.stButton > button {
+    background: #00c69a;
+    color: #06130f !important;
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    padding: 10px 20px;
+}
+
+.stButton > button:hover {
+    background: #00e0ad;
+    box-shadow: 0 0 15px #00d6a044;
+}
+
+/* Upload area */
+
+[data-testid="stFileUploader"] {
+    background: #111e25;
+    border: 1px dashed #00a987;
+    border-radius: 14px;
+    padding: 16px;
+}
+
+/* Tables */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid #29434a;
+    border-radius: 12px;
+}
+
+/* Dividers */
+
+hr {
+    border-color: #29434a;
+}
+
+/* Alerts */
+
+[data-testid="stAlert"] {
+    border-radius: 12px;
+}
