@@ -1,122 +1,295 @@
 
 def get_smart_recommendations(category, condition):
-    category = category.lower().strip()
+    """
+    Generate category- and condition-based waste recommendations.
 
+    The condition is supplied by the dashboard. It should not be
+    treated as independently verified image recognition.
+    """
+
+    category = str(category).lower().strip()
+    condition = str(condition).strip().lower()
+
+    # Normalize the condition received from the dashboard.
+    condition_aliases = {
+        "clean and dry": "clean",
+        "clean": "clean",
+        "wet or food/oil-soiled": "contaminated",
+        "wet": "contaminated",
+        "contaminated": "contaminated",
+        "food/oil-soiled": "contaminated",
+        "condition uncertain": "unknown",
+        "unknown": "unknown"
+    }
+
+    condition_key = condition_aliases.get(condition, "unknown")
+
+    # Recommendations are based on material category and supplied condition.
     guidance = {
+
         "paper": {
             "clean": (
-                "Reuse for notes, drawing, or craft projects.",
-                "Keep clean and dry paper separate for recycling.",
-                "Place unusable paper in the appropriate local waste stream."
+                "Reuse Opportunities: Turn usable sheets into rough notebooks, "
+                "shopping lists, bookmarks, gift tags, or paper-craft material. "
+                "Use both sides before recycling.",
+
+                "Recycling Guidance: Keep paper clean, dry, and separate from "
+                "plastic or food waste. Remove non-paper attachments where "
+                "practical and send it to a local paper collection service.",
+
+                "Disposal Guidance: If the paper is no longer reusable, check "
+                "local collection rules. Keep rejected paper out of clean "
+                "recyclables and use the appropriate residual waste stream."
             ),
+
             "contaminated": (
-                "Avoid reusing heavily contaminated paper.",
-                "Check local recycling rules; food- or oil-soiled paper "
-                "may not be accepted.",
-                "Use the appropriate residual waste stream if it cannot "
-                "be recycled."
+                "Reuse Opportunities: Avoid using food- or oil-soiled paper "
+                "for notebooks, crafts, or items that may contact food. "
+                "Only reuse unaffected, clean sections.",
+
+                "Recycling Guidance: Wet, greasy, or food-soiled paper may "
+                "not be accepted in regular paper recycling. Separate clean "
+                "sections and check local recycler requirements.",
+
+                "Disposal Guidance: Place rejected or heavily soiled paper "
+                "in the appropriate local residual waste stream. Do not mix "
+                "it with clean recyclable paper."
             ),
+
             "unknown": (
-                "Check whether the paper can be reused.",
-                "Keep it separate until its condition is checked.",
-                "Follow local waste collection guidance."
+                "Reuse Opportunities: Inspect the sheet for visible stains, "
+                "tears, or moisture. Use clean sections for notes, labels, "
+                "or simple craft projects.",
+
+                "Recycling Guidance: Keep the material separate until its "
+                "condition is checked. Recycle only if it meets local paper "
+                "collection requirements.",
+
+                "Disposal Guidance: If it is unsuitable for reuse or "
+                "recycling, follow local residual waste collection guidance."
             )
         },
+
         "cardboard": {
             "clean": (
-                "Reuse boxes for storage or packaging.",
-                "Flatten clean, dry cardboard for recycling.",
-                "Discard unusable pieces according to local guidelines."
+                "Reuse Opportunities: Convert sturdy boxes into drawer "
+                "organisers, storage trays, desk organisers, protective "
+                "packaging, or dividers.",
+
+                "Recycling Guidance: Remove plastic wrapping and excessive "
+                "tape where practical. Flatten the cardboard and keep it "
+                "clean and dry for collection.",
+
+                "Disposal Guidance: Send unusable but accepted cardboard "
+                "through the local paper/cardboard collection stream. "
+                "Follow local rules for any rejected material."
             ),
+
             "contaminated": (
-                "Avoid reusing heavily soiled cardboard.",
-                "Check whether the local recycler accepts the material.",
-                "Use the appropriate residual waste stream if rejected."
+                "Reuse Opportunities: Avoid reusing heavily stained or "
+                "food-soiled cardboard for storage. Clean, unaffected "
+                "sections may still be suitable for craft or protective use.",
+
+                "Recycling Guidance: Separate clean sections from wet, "
+                "greasy, or food-soiled parts. Contaminated cardboard may "
+                "not be accepted by regular recyclers.",
+
+                "Disposal Guidance: Use the appropriate local waste stream "
+                "for rejected cardboard. Do not mix heavily soiled pieces "
+                "with clean recyclable cardboard."
             ),
+
             "unknown": (
-                "Inspect the cardboard before reuse.",
-                "Keep it separate until its condition is checked.",
-                "Follow local collection guidance."
+                "Reuse Opportunities: Check whether the box is sturdy, dry, "
+                "and free from visible stains. Suitable pieces can become "
+                "storage dividers, trays, or packaging inserts.",
+
+                "Recycling Guidance: Remove unnecessary tape and plastic. "
+                "Keep the cardboard separate until its condition and local "
+                "recycling acceptance are confirmed.",
+
+                "Disposal Guidance: If the material cannot be reused or "
+                "accepted for recycling, follow local waste collection rules."
             )
         },
+
         "plastic": {
             "clean": (
-                "Consider reusing the item if it is safe and suitable.",
-                "Check its resin type and local recycling acceptance.",
-                "Use the appropriate waste collection stream."
+                "Reuse Opportunities: Suitable, intact containers can be "
+                "used for organising stationery, storing non-food items, "
+                "or small household storage. Reuse only where the material "
+                "is safe and appropriate.",
+
+                "Recycling Guidance: Check the recycling symbol and plastic "
+                "type. Empty the item, remove detachable non-plastic parts "
+                "where practical, and verify local acceptance.",
+
+                "Disposal Guidance: Send recyclable plastic through the "
+                "designated collection stream. If the item is not accepted, "
+                "follow local residual waste guidance."
             ),
+
             "contaminated": (
-                "Avoid reusing contaminated packaging for food.",
-                "Check whether it can be cleaned and accepted for recycling.",
-                "Dispose of rejected material according to local rules."
+                "Reuse Opportunities: Do not reuse contaminated packaging "
+                "for food or personal-care storage. Consider non-food reuse "
+                "only if it can be safely cleaned and remains suitable.",
+
+                "Recycling Guidance: Check whether the material can be "
+                "cleaned safely and whether the local recycler accepts it. "
+                "Some contaminated plastics cannot enter regular recycling.",
+
+                "Disposal Guidance: If safe cleaning or recycling is not "
+                "possible, use the appropriate local waste collection stream."
             ),
+
             "unknown": (
-                "Check the item and its recycling label.",
-                "Verify local recycling acceptance.",
-                "Use the appropriate collection stream."
+                "Reuse Opportunities: Inspect the item for cracks, residue, "
+                "or deformation. If it is suitable, consider stationery "
+                "storage or organising small non-food items.",
+
+                "Recycling Guidance: Identify the plastic type using its "
+                "recycling label, then check whether local facilities "
+                "accept that type.",
+
+                "Disposal Guidance: Keep unidentified or rejected plastic "
+                "separate and follow local waste collection instructions."
             )
         },
+
         "glass": {
             "clean": (
-                "Reuse intact containers where appropriate.",
-                "Separate accepted glass for recycling.",
-                "Handle damaged glass only through suitable local collection."
+                "Reuse Opportunities: Intact jars and bottles can become "
+                "storage containers, desk organisers, or decorative "
+                "containers when properly cleaned and suitable.",
+
+                "Recycling Guidance: Separate accepted glass containers "
+                "from other waste. Check local rules for lids, labels, "
+                "coloured glass, and collection requirements.",
+
+                "Disposal Guidance: If the glass is not accepted for "
+                "recycling, use an appropriate local collection facility. "
+                "Never put loose broken glass into ordinary waste."
             ),
+
             "contaminated": (
-                "Check whether the container can be safely cleaned.",
-                "Follow local glass recycling requirements.",
-                "Use an appropriate collection method for rejected glass."
+                "Reuse Opportunities: Reuse only intact containers that "
+                "can be safely and thoroughly cleaned. Avoid reuse if "
+                "unknown or hazardous residues may be present.",
+
+                "Recycling Guidance: Check whether the glass type and "
+                "contents are accepted by the local recycler. Follow "
+                "their cleaning and separation requirements.",
+
+                "Disposal Guidance: For rejected or potentially hazardous "
+                "glass, follow local specialist collection instructions. "
+                "Do not handle broken glass directly."
             ),
+
             "unknown": (
-                "Check whether the glass item is intact.",
-                "Verify that its type is accepted by your local recycler.",
-                "Follow local disposal guidance."
+                "Reuse Opportunities: First establish whether the item "
+                "is intact and suitable for reuse. Intact jars may be "
+                "useful for non-food storage.",
+
+                "Recycling Guidance: Identify the glass item and verify "
+                "that its type is accepted by local recycling facilities.",
+
+                "Disposal Guidance: Keep damaged or unidentified glass "
+                "separate and ask an adult to follow the appropriate "
+                "local collection guidance."
             )
         },
+
         "metal": {
             "clean": (
-                "Reuse suitable containers or metal objects.",
-                "Separate accepted metal for recycling.",
-                "Use the designated metal collection stream."
+                "Reuse Opportunities: Suitable metal containers can become "
+                "desk organisers, stationery holders, or storage containers. "
+                "Avoid items with sharp edges.",
+
+                "Recycling Guidance: Separate accepted metal items from "
+                "general waste. Remove non-metal attachments where practical "
+                "and check local collection requirements.",
+
+                "Disposal Guidance: Send rejected metal through an "
+                "appropriate authorised collection facility rather than "
+                "mixing it with general recyclables."
             ),
+
             "contaminated": (
-                "Do not reuse items with unsafe residues.",
-                "Check local requirements for contaminated metal.",
-                "Use an appropriate collection facility."
+                "Reuse Opportunities: Avoid reusing metal items containing "
+                "unknown residues or substances. Reuse only after their "
+                "contents and suitability are established.",
+
+                "Recycling Guidance: Check local requirements for painted, "
+                "coated, or contaminated metal. Do not attempt to clean "
+                "items containing unknown hazardous residues.",
+
+                "Disposal Guidance: Use an appropriate collection facility "
+                "for contaminated or rejected metal. Ask an adult for "
+                "help with potentially hazardous items."
             ),
+
             "unknown": (
-                "Check the item's material and condition.",
-                "Verify local metal recycling acceptance.",
-                "Follow local disposal guidance."
+                "Reuse Opportunities: Inspect the item for rust, sharp "
+                "edges, coatings, or residue. Suitable intact items may "
+                "be useful as non-food organisers.",
+
+                "Recycling Guidance: Identify the metal type where possible "
+                "and check whether the local recycler accepts it.",
+
+                "Disposal Guidance: Keep unidentified or unsuitable metal "
+                "separate and follow local collection guidance."
             )
         },
+
         "trash": {
             "clean": (
-                "Check whether any component can be reused.",
-                "Separate identifiable recyclable materials.",
-                "Place non-recyclable residue in the appropriate stream."
+                "Reuse Opportunities: Identify whether the item contains "
+                "usable parts. Suitable components may become organisers, "
+                "craft materials, or replacement parts.",
+
+                "Recycling Guidance: Separate identifiable materials such "
+                "as paper, plastic, glass, and metal. Check each material's "
+                "local recycling acceptance separately.",
+
+                "Disposal Guidance: Place only the non-reusable and "
+                "non-recyclable remainder in the appropriate residual "
+                "waste stream."
             ),
+
             "contaminated": (
-                "Avoid direct reuse of contaminated material.",
-                "Separate recyclable components only when safe.",
-                "Follow local waste handling instructions."
+                "Reuse Opportunities: Avoid direct reuse of contaminated "
+                "items. Separate only components that can be handled "
+                "safely and are suitable for reuse.",
+
+                "Recycling Guidance: Do not mix contaminated materials "
+                "with clean recyclables. Separate components only when "
+                "their material and condition are known.",
+
+                "Disposal Guidance: Follow local waste-handling guidance "
+                "for contaminated or mixed waste. Seek adult assistance "
+                "if the material may be hazardous."
             ),
+
             "unknown": (
-                "Inspect the item to identify its materials.",
-                "Separate recyclable components where possible.",
-                "Follow local waste collection guidance."
+                "Reuse Opportunities: Inspect the item to identify its "
+                "materials and any reusable components before deciding "
+                "on a suitable second use.",
+
+                "Recycling Guidance: Separate identifiable recyclable "
+                "materials where practical and check local acceptance "
+                "requirements.",
+
+                "Disposal Guidance: Keep unidentified waste separate "
+                "until its material and condition are understood. "
+                "Follow local waste collection instructions."
             )
         }
     }
 
-    condition_key = {
-        "Clean and dry": "clean",
-        "Wet or food/oil-soiled": "contaminated",
-        "Condition uncertain": "unknown"
-    }.get(condition, "unknown")
-
+    # Use general mixed-waste guidance for unrecognised categories.
     selected = guidance.get(
-        category, guidance["trash"]
+        category,
+        guidance["trash"]
     )[condition_key]
 
     return {
